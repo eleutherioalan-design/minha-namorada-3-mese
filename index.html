@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nosso Amor 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonte fofa -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #ffd1e8, #ff9ecb);
+      font-family: 'Dancing Script', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Flores */
+    .flor {
+      position: absolute;
+      top: -40px;
+      font-size: 26px;
+      animation: cair linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes cair {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .container {
+      background: rgba(255,255,255,0.9);
+      padding: 25px;
+      border-radius: 30px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .contador {
+      font-size: 26px;
+      color: #c2185b;
+      margin: 10px 0;
+      display: none;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 25px;
+      margin: 15px 0;
+      display: none;
+    }
+
+    .linha {
+      font-size: 24px;
+      color: #b0004e;
+      display: none;
+      margin: 6px 0;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 35px;
+      font-size: 26px;
+      border: none;
+      border-radius: 40px;
+      background-color: #ff5fa2;
+      color: white;
+      font-family: 'Dancing Script', cursive;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff82b8;
+    }
+
+    /* Fogos */
+    .fogo {
+      position: absolute;
+      font-size: 30px;
+      animation: explodir 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes explodir {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Flores caindo -->
+  <div class="flor" style="left:10%; animation-duration:12s;">🌸</div>
+  <div class="flor" style="left:30%; animation-duration:10s;">🌷</div>
+  <div class="flor" style="left:50%; animation-duration:14s;">🌹</div>
+  <div class="flor" style="left:70%; animation-duration:11s;">🌺</div>
+  <div class="flor" style="left:90%; animation-duration:13s;">💐</div>
+
+  <div class="container">
+    <h1>Carolina 💕</h1>
+
+    <button id="botao" onclick="iniciar()">Clique aqui 💖</button>
+
+    <div class="contador" id="contador"></div>
+
+    <img src="foto.jpg" id="foto" alt="Nós dois">
+
+    <div id="texto">
+      <div class="linha">Hoje celebramos nosso amor 💞</div>
+      <div class="linha">Cada dia ao seu lado é um presente</div>
+      <div class="linha">Seu sorriso é meu lugar favorito</div>
+      <div class="linha">Seu abraço é minha casa</div>
+      <div class="linha">3 meses incríveis ao seu lado</div>
+      <div class="linha">Eu te amo hoje, amanhã e sempre 💖</div>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="musica-romantica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function iniciar() {
+      document.getElementById("botao").style.display = "none";
+      document.getElementById("foto").style.display = "block";
+      document.getElementById("contador").style.display = "block";
+      document.getElementById("musica").play();
+
+      calcularDias();
+      mostrarTexto();
+      soltarFogos();
+    }
+
+    function calcularDias() {
+      const dataInicio = new Date("2025-10-10");
+      const hoje = new Date();
+
+      dataInicio.setHours(0,0,0,0);
+      hoje.setHours(0,0,0,0);
+
+      const diff = hoje - dataInicio;
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+
+      document.getElementById("contador").innerHTML =
+        `Estamos juntos há <strong>${dias}</strong> dias 💕`;
+    }
+
+    function mostrarTexto() {
+      const linhas = document.querySelectorAll(".linha");
+      linhas.forEach((linha, i) => {
+        setTimeout(() => {
+          linha.style.display = "block";
+        }, i * 1200);
+      });
+    }
+
+    function soltarFogos() {
+      for (let i = 0; i < 15; i++) {
+        const fogo = document.createElement("div");
+        fogo.classList.add("fogo");
+        fogo.innerHTML = "🎆";
+        fogo.style.left = Math.random() * window.innerWidth + "px";
+        fogo.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(fogo);
+
+        setTimeout(() => fogo.remove(), 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
